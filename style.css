@@ -10,10 +10,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 10px; /* чуть уменьшил для мобильных */
     position: relative;
     overflow-x: hidden;
-    background: #0b0b1f; /* запасной тёмный фон */
+    background: #0b0b1f;
 }
 
 /* Холст на весь экран (ночное небо) */
@@ -26,7 +26,7 @@ body {
     display: block;
     z-index: 0;
     background: linear-gradient(145deg, #0b0b2b 0%, #1a1a3a 100%);
-    pointer-events: none; /* чтобы не мешать нажатиям на карточку */
+    pointer-events: none;
 }
 
 /* Основная карточка */
@@ -135,6 +135,9 @@ button {
     transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
     margin-top: 20px;
     border: 1px solid #ffd58c;
+    max-width: 100%;        /* чтобы кнопка не выходила за пределы */
+    white-space: normal;    /* если текст не поместится, перенесётся */
+    word-break: break-word;
 }
 
 button:hover {
@@ -158,19 +161,115 @@ button:active {
     backdrop-filter: blur(5px);
     box-shadow: 0 0 30px rgba(255, 150, 0, 0.5);
     transition: opacity 0.5s;
+    text-align: left;       /* для длинного текста лучше выравнивание влево */
+    line-height: 1.5;
 }
 
 .hidden {
     display: none;
 }
 
-/* Адаптация под мобильные */
+/* ========== АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ ========== */
+
+/* Для планшетов и небольших ноутбуков */
+@media (max-width: 768px) {
+    .card {
+        padding: 20px;
+    }
+    .card-inner {
+        padding: 30px 20px;
+    }
+    .title {
+        font-size: 2.5rem;
+    }
+    .line {
+        font-size: 1.8rem;
+    }
+    .highlight {
+        font-size: 2.2rem;
+    }
+    .message {
+        font-size: 1.7rem;
+    }
+    .sub-message {
+        font-size: 1.3rem;
+    }
+    .extra-message {
+        font-size: 1.4rem;
+    }
+}
+
+/* Для телефонов (до 600px) */
 @media (max-width: 600px) {
-    .title { font-size: 2.2rem; }
-    .line { font-size: 1.6rem; }
-    .highlight { font-size: 2rem; }
-    .message { font-size: 1.5rem; }
-    .sub-message { font-size: 1.2rem; }
-    button { font-size: 1.1rem; padding: 12px 25px; }
-    .extra-message { font-size: 1.2rem; }
+    body {
+        padding: 10px;
+    }
+    .card {
+        border-radius: 50px;
+        padding: 15px;
+    }
+    .card-inner {
+        border-radius: 40px;
+        padding: 25px 15px;
+    }
+    .title {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+    }
+    .line {
+        font-size: 1.6rem;
+        margin: 10px 0;
+    }
+    .highlight {
+        font-size: 2rem;
+    }
+    .heart {
+        font-size: 4rem;
+    }
+    .message {
+        font-size: 1.5rem;
+    }
+    .sub-message {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+    button {
+        font-size: 1.1rem;
+        padding: 12px 25px;
+    }
+    .extra-message {
+        font-size: 1.2rem;
+        padding: 15px;
+        border-radius: 30px;
+    }
+}
+
+/* Для очень маленьких телефонов (до 400px) */
+@media (max-width: 400px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    .line {
+        font-size: 1.4rem;
+    }
+    .highlight {
+        font-size: 1.7rem;
+    }
+    .heart {
+        font-size: 3.5rem;
+    }
+    .message {
+        font-size: 1.3rem;
+    }
+    .sub-message {
+        font-size: 1rem;
+    }
+    button {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+    .extra-message {
+        font-size: 1rem;
+        padding: 12px;
+    }
 }
