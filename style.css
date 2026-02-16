@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    background: #0b0b1f; /* запасной тёмный фон */
+}
+
+/* Холст на весь экран (ночное небо) */
+#nightSky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    background: linear-gradient(145deg, #0b0b2b 0%, #1a1a3a 100%);
+    pointer-events: none; /* чтобы не мешать нажатиям на карточку */
+}
+
+/* Основная карточка */
+.card {
+    background: rgba(25, 15, 25, 0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 70px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.3);
+    border: 2px solid rgba(255, 180, 60, 0.6);
+    max-width: 700px;
+    width: 100%;
+    z-index: 10;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 25px 50px rgba(255, 160, 0, 0.5), 0 0 50px rgba(255, 200, 0, 0.5);
+}
+
+.card-inner {
+    background: rgba(40, 20, 30, 0.5);
+    border-radius: 60px;
+    padding: 40px 30px;
+    border: 1px solid rgba(255, 200, 100, 0.5);
+    text-align: center;
+}
+
+.title {
+    font-size: 3rem;
+    color: #ffd9b0;
+    margin-bottom: 30px;
+    font-family: 'Pacifico', cursive;
+    text-shadow: 0 0 20px #ffa500, 0 0 40px #ff8c00;
+    word-break: break-word;
+}
+
+.line {
+    font-size: 2.2rem;
+    color: #ffe3c0;
+    margin: 15px 0;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeInUp 1s forwards;
+}
+
+.line1 { animation-delay: 0.3s; }
+.line2 { animation-delay: 0.8s; }
+
+.highlight {
+    font-weight: 700;
+    color: #ffbc6e;
+    text-shadow: 0 0 20px #ff7f2a, 0 0 40px #ffaa33;
+    font-size: 2.5rem;
+}
+
+.heart {
+    font-size: 5rem;
+    margin: 20px 0 10px;
+    animation: pulse 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.message {
+    font-size: 2rem;
+    color: #ffdbb5;
+    margin: 20px 0 10px;
+    font-weight: 600;
+    opacity: 0;
+    animation: fadeInUp 1s 1.3s forwards;
+    text-shadow: 0 0 10px #ffb347;
+}
+
+.sub-message {
+    font-size: 1.4rem;
+    color: #ffcba4;
+    margin-bottom: 30px;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeInUp 1s 1.8s forwards;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+button {
+    background: #ffa54d;
+    border: none;
+    color: #1f0f08;
+    font-size: 1.3rem;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ffb347, 0 5px 15px rgba(255, 140, 0, 0.5);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    margin-top: 20px;
+    border: 1px solid #ffd58c;
+}
+
+button:hover {
+    background: #ff9436;
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #ffae42, 0 8px 20px rgba(255, 100, 0, 0.6);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.extra-message {
+    margin-top: 25px;
+    font-size: 1.6rem;
+    color: #ffdbb5;
+    background: rgba(80, 30, 30, 0.7);
+    padding: 20px;
+    border-radius: 40px;
+    border: 2px dashed #ffae42;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 30px rgba(255, 150, 0, 0.5);
+    transition: opacity 0.5s;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 600px) {
+    .title { font-size: 2.2rem; }
+    .line { font-size: 1.6rem; }
+    .highlight { font-size: 2rem; }
+    .message { font-size: 1.5rem; }
+    .sub-message { font-size: 1.2rem; }
+    button { font-size: 1.1rem; padding: 12px 25px; }
+    .extra-message { font-size: 1.2rem; }
+}
